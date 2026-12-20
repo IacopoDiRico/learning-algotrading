@@ -45,7 +45,7 @@ from alpaca.trading.requests import GetOrdersRequest, MarketOrderRequest
 # ---------- Settings ----------
 
 STRATEGY_NAME = "My strategy"
-SYMBOL = "AMZN"  # what we trade
+SYMBOL = "AMZN"  # what we trade |
 POSITION_SYMBOL = "AMZN"  # how Alpaca names it in your positions
 POSITION_SIZE_PCT = 100  # percent of your available cash used for each buy
 BARS = 200  # how many daily prices we look at
@@ -169,7 +169,7 @@ def should_buy(df):
     """Buy when ALL of these are true."""
     checks = [
         # the price drops 5% over 2 days
-        price_change(df, direction="drops", pct=5, days=2),
+        price_change(df, direction="drops", pct=5, days=2), 
     ]
     return all(checks)
 
