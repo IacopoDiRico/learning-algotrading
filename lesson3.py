@@ -13,3 +13,5 @@ data2['Close'].plot(title="Apple (AAPL) stock price chart")
 plt.xlabel("Date")
 plt.ylabel("Close Price (USD)")
 plt.show()
+
+
