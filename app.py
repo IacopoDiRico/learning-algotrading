@@ -15,26 +15,24 @@ def live_prices():
     btc = yf.Ticker("BTC-USD")
     eth = yf.Ticker("ETH-USD")
 
+
     tickers = [aapl, meta, amzn]
     cryptoTickers= [btc,eth]
+    #zipping the two lists
+  
 
     #use metric over write so it adds color and better formatting to the numbers 
     # (example) st.metric(btc.info['symbol'], btc.info['regularMarketPrice'], btc.info['regularMarketChangePercent'])
 
+ 
     st.write('Crypto watchlist')
     #yf uses marketprice for crypto not current price
     for cryptoTicker in cryptoTickers:
-        if cryptoTicker.info['regularMarketChangePercent'] <0: (st.metric(cryptoTicker.info['symbol'],cryptoTicker.info['regularMarketPrice'],cryptoTicker.info['regularMarketChangePercent']))
-        else: st.metric(cryptoTicker.info['symbol'], cryptoTicker.info['regularMarketPrice'],cryptoTicker.info['regularMarketChangePercent'])
+        st.metric(cryptoTicker.info['symbol'], cryptoTicker.info['regularMarketPrice'],cryptoTicker.info['regularMarketChangePercent'])
 
 
     st.write('Stock watchlist')
     for ticker in tickers:
-        if ticker.info['regularMarketChangePercent'] <0: (st.metric(ticker.info['symbol'],ticker.info['currentPrice'],ticker.info['regularMarketChangePercent']))
-        else: st.metric(ticker.info['symbol'], ticker.info['currentPrice'],ticker.info['regularMarketChangePercent'])
+        st.metric(ticker.info['symbol'], ticker.info['currentPrice'],ticker.info['regularMarketChangePercent'])
 
 live_prices()
-
-
-
-
